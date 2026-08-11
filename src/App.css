@@ -1,0 +1,665 @@
+:root {
+  --brand-primary: #667eea;
+  --brand-secondary: #764ba2;
+  --brand-primary-shadow: rgba(102, 126, 234, 0.4);
+  --brand-primary-shadow-hover: rgba(102, 126, 234, 0.55);
+  --brand-primary-focus: rgba(102, 126, 234, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  color: #1a1a2e;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== Header ========== */
+.app-header {
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: left;
+}
+
+.product-mark {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+}
+
+.app-header h1 {
+  font-size: 2.25rem;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.05em;
+}
+
+.app-header p {
+  margin-top: 0.2rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ========== Main ========== */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.5rem 3rem;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ========== Pick Section ========== */
+.pick-section {
+  width: 100%;
+  background: #fff;
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pick-display {
+  width: 100%;
+  min-height: 200px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf3 100%);
+  border: 3px dashed #cbd5e0;
+  transition: all 0.3s ease;
+}
+
+.pick-display.has-result {
+  border: 3px solid var(--brand-primary);
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+}
+
+.pick-display.rolling {
+  border: 3px solid #f6ad55;
+  animation: pulse-border 0.3s ease infinite alternate;
+}
+
+@keyframes pulse-border {
+  from {
+    border-color: #f6ad55;
+    box-shadow: 0 0 0 0 rgba(246, 173, 85, 0.4);
+  }
+  to {
+    border-color: #ed8936;
+    box-shadow: 0 0 20px 4px rgba(246, 173, 85, 0.3);
+  }
+}
+
+/* 滚名字时的抖动效果 */
+.pick-display.rolling .pick-name {
+  animation: shake 0.06s ease infinite alternate;
+}
+
+@keyframes shake {
+  from { transform: translateY(2px) scale(1.02); }
+  to   { transform: translateY(-2px) scale(0.98); }
+}
+
+.pick-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.pick-name {
+  font-size: 5rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.1em;
+}
+
+/* 揭晓动画 */
+.pick-display.has-result:not(.rolling) .pick-name {
+  animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.pick-placeholder {
+  font-size: 2rem;
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.pick-placeholder.done {
+  font-size: 2.5rem;
+  color: #48bb78;
+  font-weight: 700;
+}
+
+/* ========== Buttons ========== */
+.btn {
+  font-size: 1.6rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  padding: 1rem 2.5rem;
+  transition: all 0.2s ease;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.btn-pick {
+  font-size: 2rem;
+  padding: 1.2rem 4rem;
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  color: #fff;
+  box-shadow: 0 6px 20px var(--brand-primary-shadow);
+}
+
+.btn-pick:not(:disabled):hover {
+  box-shadow: 0 8px 28px var(--brand-primary-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+  color: #fff;
+}
+
+.btn-primary:not(:disabled):hover {
+  box-shadow: 0 4px 16px rgba(66, 153, 225, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #edf2f7;
+  color: #4a5568;
+  font-size: 1.4rem;
+  padding: 0.8rem 2rem;
+}
+
+.btn-secondary:not(:disabled):hover {
+  background: #e2e8f0;
+}
+
+.btn-danger {
+  background: #fed7d7;
+  color: #c53030;
+  font-size: 1.4rem;
+  padding: 0.8rem 2rem;
+}
+
+.btn-danger:not(:disabled):hover {
+  background: #feb2b2;
+}
+
+.btn-sample {
+  background: #fefcbf;
+  color: #975a16;
+  font-size: 1.2rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.btn-sample:not(:disabled):hover {
+  background: #f6e05e;
+}
+
+.btn-fullscreen {
+  background: #e9d8fd;
+  color: #6b46c1;
+  font-size: 1.4rem;
+  padding: 0.8rem 2rem;
+}
+
+.btn-fullscreen:not(:disabled):hover {
+  background: #d6bcfa;
+}
+
+.btn-xs {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-xs:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ========== Pick Controls ========== */
+.pick-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.count-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.count-label {
+  font-size: 1.3rem;
+  color: #718096;
+  font-weight: 600;
+}
+
+.count-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-count {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #4a5568;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-count:hover:not(:disabled) {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.btn-count.active {
+  background: var(--brand-primary);
+  color: #fff;
+  border-color: var(--brand-primary);
+}
+
+.btn-count:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ========== Shortcut Hints ========== */
+.shortcut-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  color: #a0aec0;
+}
+
+.shortcut-hints kbd,
+.pick-placeholder kbd {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  font-size: 0.9em;
+  font-family: inherit;
+  font-weight: 600;
+  background: #edf2f7;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  color: #4a5568;
+}
+
+/* ========== Status Bar ========== */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.3rem;
+  color: #4a5568;
+}
+
+.status-item strong {
+  color: var(--brand-primary);
+  font-size: 1.5rem;
+}
+
+.status-divider {
+  color: #cbd5e0;
+}
+
+/* ========== Picked List ========== */
+.picked-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.picked-label {
+  font-size: 1.3rem;
+  color: #4a5568;
+  font-weight: 600;
+}
+
+.picked-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip {
+  background: #ebf4ff;
+  color: #3182ce;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  border: 2px solid #bee3f8;
+}
+
+/* ========== Action Buttons ========== */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* ========== Names Section ========== */
+.names-section {
+  width: 100%;
+  background: #fff;
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.names-section h2 {
+  font-size: 1.8rem;
+  color: #2d3748;
+  margin-bottom: 0.3rem;
+}
+
+.hint {
+  font-size: 1.1rem;
+  color: #a0aec0;
+  margin-bottom: 1rem;
+}
+
+.names-input {
+  width: 100%;
+  min-height: 360px;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  padding: 1rem 1.2rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  resize: vertical;
+  font-family: inherit;
+  color: #2d3748;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.names-input:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-primary-focus);
+}
+
+.names-input:disabled {
+  background: #f7fafc;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.names-input::placeholder {
+  color: #cbd5e0;
+  line-height: 1.8;
+}
+
+.duplicate-warning {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #975a16;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.persistence-warning {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid #e53e3e;
+  border-radius: 12px;
+  background: #fff5f5;
+  color: #9b2c2c;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.names-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.save-hint {
+  font-size: 1.1rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+.app-footer {
+  padding: 0 1rem 1.25rem;
+  text-align: center;
+}
+
+.app-footer a {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-footer a:hover,
+.app-footer a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ========== Toast ========== */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #38a169;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 0.8rem 1.8rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(56, 161, 105, 0.4);
+  animation: toast-in 0.3s ease;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ========== Hidden (用于全屏自动隐藏) ========== */
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* ========== Fullscreen ========== */
+.app-main.fullscreen {
+  max-width: none;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+}
+
+.app-main.fullscreen .pick-section {
+  border-radius: 0;
+  padding: 1.5rem 2rem;
+  gap: 1.5rem;
+  width: 100%;
+  height: 100vh;
+  justify-content: center;
+}
+
+/* 全屏时名字显示区占屏幕 60-70% */
+.app-main.fullscreen .pick-display {
+  min-height: 50vh;
+  flex: 1;
+  max-height: 65vh;
+  border-radius: 20px;
+}
+
+.app-main.fullscreen .pick-name {
+  font-size: clamp(4rem, 12vw, 12rem);
+}
+
+.app-main.fullscreen .pick-placeholder {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+.app-main.fullscreen .pick-placeholder.done {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.fullscreen-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fullscreen-title {
+  font-size: 1.2rem;
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+  .product-mark {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+  .app-header p {
+    font-size: 0.95rem;
+  }
+  .pick-name {
+    font-size: 3.5rem;
+  }
+  .pick-placeholder {
+    font-size: 1.5rem;
+  }
+  .btn-pick {
+    font-size: 1.5rem;
+    padding: 1rem 2.5rem;
+  }
+  .pick-names {
+    gap: 0.8rem 1.5rem;
+  }
+  .names-input {
+    min-height: 260px;
+  }
+  .names-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .pick-display.rolling,
+  .pick-display.rolling .pick-name,
+  .pick-display.has-result:not(.rolling) .pick-name,
+  .toast {
+    animation: none !important;
+  }
+}

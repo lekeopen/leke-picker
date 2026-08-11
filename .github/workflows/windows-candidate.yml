@@ -1,0 +1,114 @@
+{
+  "name": "Windows candidate",
+  "on": {
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "modern-x64": {
+      "runs-on": "windows-latest",
+      "timeout-minutes": 90,
+      "steps": [
+        {
+          "id": "checkout",
+          "name": "Checkout exact commit",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": "false"
+          }
+        },
+        {
+          "id": "setup-node",
+          "name": "Set up Node.js",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24.16.0",
+            "cache": "npm"
+          }
+        },
+        {
+          "id": "setup-rust",
+          "name": "Set up Rust",
+          "uses": "dtolnay/rust-toolchain@4360b52568e2003a75bf9bc1d59f33a8e3fc893c",
+          "with": {
+            "toolchain": "1.88.0",
+            "targets": "x86_64-pc-windows-msvc"
+          }
+        },
+        {
+          "id": "install-node-dependencies",
+          "name": "Install locked Node dependencies",
+          "run": "npm ci"
+        },
+        {
+          "id": "test-web",
+          "name": "Run the full web test suite",
+          "run": "npm test -- --run"
+        },
+        {
+          "id": "build-web",
+          "name": "Build the canonical web dist",
+          "run": "npm run build"
+        },
+        {
+          "id": "test-rust",
+          "name": "Run Rust tests",
+          "run": "cargo test --locked --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc"
+        },
+        {
+          "id": "check-rust",
+          "name": "Check the Windows Rust target",
+          "run": "cargo check --locked --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc"
+        },
+        {
+          "id": "build-tauri",
+          "name": "Build the Tauri x64 NSIS candidate",
+          "run": "npm run tauri:build:modern"
+        },
+        {
+          "id": "resolve-installer",
+          "name": "Resolve the unique NSIS installer",
+          "shell": "pwsh",
+          "run": "$bundleDirectory = 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis'\n$installers = @(Get-ChildItem -LiteralPath $bundleDirectory -Filter '*.exe' -File)\nif ($installers.Count -ne 1) { throw \"Expected exactly one NSIS installer; found $($installers.Count)\" }\n\"TAURI_INSTALLER=$($installers[0].FullName)\" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append"
+        },
+        {
+          "id": "verify-package",
+          "name": "Verify the installed NSIS package contents",
+          "shell": "pwsh",
+          "run": "node scripts/verifyTauriWindowsCandidate.cjs verify \"$env:TAURI_INSTALLER\" dist release/tauri-candidate/install release/windows/candidate-evidence/modern-x64-verification.json"
+        },
+        {
+          "id": "create-evidence",
+          "name": "Hash the installer and create candidate evidence",
+          "shell": "pwsh",
+          "run": "node scripts/verifyTauriWindowsCandidate.cjs evidence release/windows/candidate-evidence/modern-x64-verification.json release/windows/candidate-evidence/modern-x64.json"
+        },
+        {
+          "id": "create-package",
+          "name": "Create the content-addressed candidate package",
+          "shell": "pwsh",
+          "run": "$candidatePackage = node scripts/verifyTauriWindowsCandidate.cjs package release/windows/candidate-evidence/modern-x64-verification.json release/windows/candidate-evidence/modern-x64.json\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\"candidate-package=$candidatePackage\" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append"
+        },
+        {
+          "id": "verify-upload",
+          "name": "Revalidate the exact candidate package before upload",
+          "shell": "pwsh",
+          "run": "$candidatePackage = node scripts/verifyTauriWindowsCandidate.cjs upload-check \"${{ steps.create-package.outputs.candidate-package }}\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\"candidate-package=$candidatePackage\" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append"
+        },
+        {
+          "id": "upload-candidate",
+          "name": "Upload the verified candidate",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "leke-picker-modern-x64-${{ github.sha }}",
+            "path": "${{ steps.verify-upload.outputs.candidate-package }}",
+            "if-no-files-found": "error",
+            "retention-days": "14"
+          }
+        }
+      ]
+    }
+  }
+}

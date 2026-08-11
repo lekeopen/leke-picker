@@ -1,0 +1,94 @@
+{
+  "name": "classroom-random-picker",
+  "private": true,
+  "version": "1.1.0",
+  "description": "乐可点名 - 课堂随机点名工具",
+  "license": "Apache-2.0",
+  "homepage": "https://lekeopen.com/products/leke-picker",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lekeopen/leke-picker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lekeopen/leke-picker/issues"
+  },
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/verifyDesktopVersions.cjs && tsc -b && vite build && node electron/verifyDist.cjs",
+    "build:web:lekeopen": "node scripts/buildWebDistribution.cjs && node scripts/verifyWebDistribution.cjs dist-lekeopen",
+    "desktop:versions": "node scripts/verifyDesktopVersions.cjs",
+    "dist:manifest": "node scripts/canonicalDistManifest.cjs",
+    "electron:policy": "node electron/verifyShellPolicy.cjs",
+    "electron:policy:calculate": "node scripts/calculateElectronShellApproval.cjs",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build:modern": "tauri build --target x86_64-pc-windows-msvc --bundles nsis --ci -- --locked",
+    "electron:dev": "concurrently --kill-others \"vite --host 127.0.0.1 --port 5173 --strictPort\" \"wait-on http-get://127.0.0.1:5173 && electron .\""
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.11.1",
+    "@tauri-apps/plugin-dialog": "^2.7.2",
+    "@tauri-apps/plugin-fs": "^2.5.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "concurrently": "^9.2.4",
+    "electron": "22.3.27",
+    "electron-builder": "26.15.3",
+    "oxlint": "^1.75.0",
+    "tar": "^7.5.22",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.0",
+    "vitest": "^4.1.10",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "extends": null,
+    "appId": "com.lekeopen.leke-picker",
+    "productName": "乐可点名",
+    "electronVersion": "22.3.27",
+    "electronDownload": {
+      "unsafelyDisableChecksums": false,
+      "checksums": {
+        "electron-v22.3.27-win32-ia32.zip": "1119ac7112590cb9c10a8c9b0bb5be65c0e11648a4f1311e6b7a5a00e497c2ce",
+        "electron-v22.3.27-win32-x64.zip": "ad723ed7dad32f9459f7a9de1fd6d718cf713c4809c2431503bea62ce8f786e6"
+      }
+    },
+    "asar": true,
+    "artifactName": "乐可点名-Win7-${env.LEKE_PICKER_WINDOWS_ARCH}-Offline.${ext}",
+    "directories": {
+      "app": ".",
+      "output": "release/windows"
+    },
+    "files": [
+      "dist/**",
+      "electron/main.cjs",
+      "electron/mainRuntime.cjs",
+      "electron/preload.cjs",
+      "electron/securityPolicy.cjs",
+      "electron/legacy-package.json",
+      "!node_modules/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

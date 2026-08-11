@@ -1,0 +1,10 @@
+{
+  "name": "leke-picker-win7-shell",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Offline Electron 22 compatibility shell for Windows 7",
+  "main": "main.cjs",
+  "engines": {
+    "electron": "22.3.27"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": "leke-picker-electron-shell-file-approval-v1",
+  "files": [
+    {
+      "path": "electron/main.cjs",
+      "sha256": "1d70d5744984f18833eacd77973057cbffabbebee4945043282b70365689726d"
+    },
+    {
+      "path": "electron/mainRuntime.cjs",
+      "sha256": "a15ac189922ba0054981ad8bb5a8de943d76eb78f56d7a706f36eae04ec2e175"
+    },
+    {
+      "path": "electron/preload.cjs",
+      "sha256": "c467f13ae72708d83f520aa8598baba68e6bbd2f1b2b85da682d5d9fd97e926f"
+    },
+    {
+      "path": "electron/securityPolicy.cjs",
+      "sha256": "7ea1c940c653ad735886725c7a33bb476f0773216593a7c34ea0a6013607f2b9"
+    }
+  ]
+}
